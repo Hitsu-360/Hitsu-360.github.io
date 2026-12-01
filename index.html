@@ -14,7 +14,7 @@
     :root {
       --bg: #0a0a0a; --surface: rgba(255,255,255,.04); --border: rgba(255,255,255,.09);
       --text: #f1f5f9; --muted: #94a3b8; --green: #facc15; --blue: #f59e0b; --violet: #fde047;
-      --accent: #a5b4fc;
+      --accent: #4169e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -59,7 +59,7 @@
     /* Yellow bands: same components, inverted tokens */
     .band {
       --text: #0a0a0a; --muted: rgba(10,10,10,.72); --border: rgba(10,10,10,.14); --surface: rgba(255,255,255,.3);
-      --green: #0a0a0a; --blue: #78350f; --violet: #0a0a0a; --accent: #0a0a0a;
+      --green: #0a0a0a; --blue: #78350f; --violet: #0a0a0a;
       background: linear-gradient(160deg, #fde047, #facc15 45%, #f5b70b); color: var(--text);
     }
     .band .btn.primary { background: #0a0a0a; color: #facc15; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
@@ -86,14 +86,9 @@
     .g2 { bottom: 10%; left: -120px; background: var(--green); }
     .eyebrow { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
     h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: 10px 0 40px; }
-    .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+    .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
     .about p { color: var(--muted); font-size: 1.1rem; margin-bottom: 18px; }
     .about p strong { color: var(--text); }
-    .values { display: flex; flex-direction: column; gap: 14px; }
-    .value { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; gap: 14px; }
-    .value i { font-style: normal; font-size: 1.5rem; }
-    .value h3 { font-size: 1rem; margin-bottom: 2px; }
-    .value p { color: var(--muted); font-size: .92rem; margin: 0; }
 
     .stack-group { margin-bottom: 36px; }
     .stack-group h3 { color: var(--muted); font-size: .9rem; font-weight: 500; margin-bottom: 14px; }
@@ -147,8 +142,7 @@
     .job ul { color: var(--muted); padding-left: 18px; margin-bottom: 14px; }
     .job li { margin-bottom: 6px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { font-family: "JetBrains Mono", monospace; font-size: .75rem; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(165,180,252,.28); color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
-    .band .tag { border-color: var(--border); color: var(--muted); }
+    .tag { font-family: "JetBrains Mono", monospace; font-size: .75rem; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(65,105,225,.28); color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
     .tag img { width: 13px; height: 13px; opacity: .8; }
 
     .cta { text-align: center; padding: 90px 20px; border: 1px solid var(--border); border-radius: 28px; background: radial-gradient(circle at top, rgba(250,204,21,.14), transparent 60%), var(--surface); margin-bottom: 80px; }
@@ -252,9 +246,70 @@
     .controls button:hover { border-color: var(--green); }
     .bar { position: absolute; left: 0; bottom: 0; height: .5cqw; min-height: 3px; background: linear-gradient(90deg, var(--violet), var(--green), var(--blue)); width: 0; z-index: 2; }
 
+    /* Accent details. On dark it works as text and light; on yellow it needs to be a solid fill with dark
+       text, or sit next to black, to stand out. */
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 3px; background: var(--accent); }
+    .b2 { background: var(--accent); opacity: .3; }
+    .gridbg { --border: rgba(65,105,225,.16); }
+    .orbit { border-color: rgba(65,105,225,.35); }
+    .dots { background-image: radial-gradient(rgba(65,105,225,.55) 1.5px, transparent 2px); }
+    .glow { background: var(--accent); opacity: .2; }
+    .tag { background: rgba(65,105,225,.12); }
+    .job { border-left: 3px solid var(--accent); }
+    .tagline, .num, .counter { color: var(--accent); }
+    .band .eyebrow { color: #0a0a0a; background: var(--accent); padding: 5px 14px; border-radius: 999px; font-weight: 700; }
+    .band .eyebrow::before { content: none; }
+    .band h2 .grad { color: var(--accent); }
+    .band .orbit { border: 0; border-radius: 0; background: repeating-linear-gradient(135deg, var(--accent) 0 10px, transparent 10px 30px); -webkit-mask: radial-gradient(closest-side, #000 20%, transparent); mask: radial-gradient(closest-side, #000 20%, transparent); }
+    .band .dots { background-image: radial-gradient(#4169e1 2.5px, transparent 3px); }
+    .band .glow { background: var(--accent); opacity: .7; }
+    .band .tag { background: var(--accent); border-color: transparent; color: #0a0a0a; }
+    .band .project:hover { border-color: #0a0a0a; }
+    .band .carousel-btn:not(.carousel-toggle) { color: var(--accent); }
+    .band .carousel-dots button[aria-current="true"] { background: #0a0a0a; box-shadow: 0 0 0 3px var(--accent); }
+
+    .eyebrow, .tag, .job .when, .typed, .tagline, .num, .counter, .band h2 .grad { color: #7d9bff; }
+    .band .eyebrow, .band .tag { color: #fff; }
+
+    #projects .orbit { display: none; }   /* the cards fill this section: stripes ran into them */
+
+    /* About: the four topics on a wheel. It turns to bring one to the top, and that topic's text shows in the middle. */
+    .loop { --turn: 0deg; position: relative; width: min(440px, 100%); aspect-ratio: 1; justify-self: center; }
+    .wheel { position: absolute; inset: 0; rotate: var(--turn); transition: rotate .9s cubic-bezier(.5,0,.2,1.15); }
+    /* a solid ring whose blue tail keeps circling */
+    .wheel::before { content: ""; position: absolute; inset: 12.5%; border-radius: 50%; padding: 6px; background: conic-gradient(rgba(65,105,225,.12), var(--accent) 92%, rgba(65,105,225,.12)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: orbit-spin 3.5s linear infinite; }
+    @keyframes orbit-spin { to { rotate: 360deg; } }
+    .node-btn { position: absolute; translate: -50% -50%; rotate: calc(-1 * var(--turn)); width: 15%; aspect-ratio: 1; border-radius: 50%; padding: 0; border: 2px solid var(--accent); background: #0a0a0a; cursor: pointer; font: inherit; transition: rotate .9s cubic-bezier(.5,0,.2,1.15), scale .6s, background .4s, box-shadow .4s; }
+    .loop .ico { width: 52%; height: 52%; margin: auto; display: block; fill: none; stroke: #7d9bff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+    .node-btn[aria-pressed="true"] .ico { stroke: var(--accent); }
+    .node-btn span { position: absolute; left: 50%; top: calc(100% - 6px); translate: -50% 0; padding: 1px 9px; border-radius: 99px; background: #fff; color: #0a0a0a; font: 700 .7rem "JetBrains Mono", monospace; white-space: nowrap; transition: opacity .4s; }
+    .node-btn[aria-pressed="true"] { background: #fff; scale: 1.6; box-shadow: 0 0 0 7px rgba(65,105,225,.3), 0 18px 34px -8px rgba(10,10,10,.5); }
+    .node-btn[aria-pressed="true"] span { opacity: 0; }   /* the title below already names it */
+    .node-btn:focus-visible { outline: 3px solid #0a0a0a; outline-offset: 3px; }
+    .n1 { left: 50%; top: 12.5%; } .n2 { left: 87.5%; top: 50%; } .n3 { left: 50%; top: 87.5%; } .n4 { left: 12.5%; top: 50%; }
+    .loop-text { position: absolute; inset: 30% 22% 22%; display: grid; place-items: center; text-align: center; pointer-events: none; }
+    .loop-text > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; }
+    .loop-text > .on { opacity: 1; visibility: visible; transition-delay: .35s; }
+    .loop-text h3 { color: #0a0a0a; font-size: clamp(1.1rem, 5vw, 1.65rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px; }
+    .about .loop-text p { color: var(--muted); font-size: clamp(.8rem, 3.4vw, 1rem); line-height: 1.45; margin: 0; }
+
+    @media (max-width: 760px) { #about .d1 { display: none; } }   /* the dots sat behind the wheel text */
+
+    /* Hero: more blue, with yellow kept for the primary action */
+    .hero .b2 { opacity: .55; }
+    .hero .b3 { background: var(--accent); opacity: .22; }
+    .hero .gridbg { --border: rgba(65,105,225,.34); }
+    .hero h1 .grad ~ .grad { background-image: linear-gradient(90deg, #a9bcff, #4169e1); }
+    .screen-wrap::before { background: conic-gradient(from var(--ang, 0deg), var(--green), transparent 25%, var(--accent) 50%, transparent 75%, var(--green)); }
+    .screen { background: radial-gradient(ellipse at 50% 0%, rgba(250,204,21,.1), transparent 55%), radial-gradient(ellipse at 50% 110%, rgba(65,105,225,.35), transparent 65%), #050505; box-shadow: 0 50px 140px -30px rgba(65,105,225,.75); }
+    .controls button { border-color: var(--accent); }
+    .hero .btn:not(.primary) { border-color: var(--accent); background: rgba(65,105,225,.18); }
+    .hero .stat { border-left-width: 3px; }
+
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .blob, .dot, .typed::after { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .carousel-track { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { .wheel::before { animation: none; } .wheel, .node-btn, .loop-text > div { transition: none; } .blob, .dot, .typed::after { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .carousel-track { scroll-behavior: auto; } }
     @media (max-width: 760px) {
       .about { grid-template-columns: 1fr; }
       .screen-wrap { margin: 0 -8px; width: calc(100% + 16px); }
@@ -366,11 +421,19 @@
             <p>I work across the whole development lifecycle, from shaping an idea to shipping it in production, and I'm always looking for better ways to improve the products I work on.</p>
             <p>New technologies don't slow me down. I <strong>learn fast</strong>, <strong>adapt easily</strong>, and use AI tools every day to design, build and deliver features faster.</p>
           </div>
-          <div class="values">
-            <div class="value"><i>✨</i><div><h3>Easy UX, robust platform</h3><p>Interfaces that feel simple, built on foundations that scale.</p></div></div>
-            <div class="value"><i>📊</i><div><h3>Data-minded</h3><p>Integrations, pipelines and reliability come naturally.</p></div></div>
-            <div class="value"><i>⚡</i><div><h3>Fast learner</h3><p>Comfortable picking up whatever the project needs.</p></div></div>
-            <div class="value"><i>🤖</i><div><h3>AI-assisted delivery</h3><p>Using AI daily to move from idea to production faster.</p></div></div>
+          <div class="loop" id="loop">
+            <div class="wheel">
+              <button type="button" class="node-btn n1" aria-label="Easy UX, robust platform" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8z"/><path d="M18 3v5M15.500 5.500h5M18 16v4M16 18h4"/></svg><span>UX</span></button>
+              <button type="button" class="node-btn n2" aria-label="Data-minded" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><rect x="7.500" y="12" width="2.800" height="5" rx=".6"/><rect x="12.500" y="7" width="2.800" height="10" rx=".6"/><rect x="17.500" y="10" width="2.800" height="7" rx=".6"/></svg><span>Data</span></button>
+              <button type="button" class="node-btn n3" aria-label="Fast learner" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Learning</span></button>
+              <button type="button" class="node-btn n4" aria-label="AI-assisted delivery" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M2 13v3M22 13v3M9.500 17h5"/><circle cx="12" cy="3.500" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg><span>AI</span></button>
+            </div>
+            <div class="loop-text">
+              <div class="on"><h3>Easy UX, robust platform</h3><p>Interfaces that feel simple, built on foundations that scale.</p></div>
+              <div><h3>Data-minded</h3><p>Integrations, pipelines and reliability come naturally.</p></div>
+              <div><h3>Fast learner</h3><p>Comfortable picking up whatever the project needs.</p></div>
+              <div><h3>AI-assisted delivery</h3><p>Using AI daily to move from idea to production faster.</p></div>
+            </div>
           </div>
         </div>
       </div>
@@ -776,6 +839,32 @@
       document.getElementById('replay').onclick = play;
       muteBtn.onclick = () => { music.setMuted(!muted); muteBtn.textContent = muted ? '♪ Sound off' : '♪ Sound on'; };
     })();
+
+    // About wheel: turns to the next topic on a timer; picking a topic turns there the short way.
+    {
+      const loop = document.getElementById('loop');
+      const nodes = [...loop.querySelectorAll('.node-btn')], texts = [...loop.querySelectorAll('.loop-text > div')];
+      const canHover = matchMedia('(hover: hover)').matches;
+      let step = 0, timer, visible = false;   // step keeps counting, so the wheel never spins back after a full turn
+      const show = to => {
+        step = to;
+        const i = ((step % 4) + 4) % 4;
+        nodes.forEach((n, j) => n.setAttribute('aria-pressed', j === i));
+        texts.forEach((t, j) => t.classList.toggle('on', j === i));
+        loop.style.setProperty('--turn', `${step * -90}deg`);
+      };
+      const schedule = () => {
+        clearTimeout(timer);
+        if (!visible || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setTimeout(() => {
+          if (!(canHover && loop.matches(':hover')) && !loop.querySelector(':focus-visible')) show(step + 1);
+          schedule();
+        }, 3500);
+      };
+      nodes.forEach((n, i) => n.addEventListener('click', () => { show(step + ((i - step) % 4 + 6) % 4 - 2); schedule(); }));
+      // only runs while the wheel is on screen, so visitors start at the first topic
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: .5 }).observe(loop);
+    }
   </script>
 </body>
 </html>
